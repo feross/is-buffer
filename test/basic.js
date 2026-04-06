@@ -19,6 +19,9 @@ test('is-buffer', function (t) {
   t.equal(isBuffer(function foo () {}), false, 'function foo () {}')
   t.equal(isBuffer({ isBuffer: null }), false, '{ isBuffer: null }')
   t.equal(isBuffer({ isBuffer: function () { throw new Error() } }), false, '{ isBuffer: function () { throw new Error() } }')
+  t.equal(isBuffer(new Uint8Array([1, 2, 3])), false, 'Uint8Array')
+  t.equal(isBuffer(new ArrayBuffer(8)), false, 'ArrayBuffer')
+  t.equal(isBuffer({ constructor: { isBuffer: function () { return true } } }), false, 'fake constructor.isBuffer')
 
   t.end()
 })
