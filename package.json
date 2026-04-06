@@ -1,6 +1,6 @@
 {
   "name": "is-buffer",
-  "description": "Determine if an object is a Buffer",
+  "description": "Determine if an object is a Buffer with safe native fallback",
   "version": "2.0.5",
   "author": {
     "name": "Feross Aboukhadijeh",
@@ -17,7 +17,7 @@
     "tape": "^5.0.1"
   },
   "engines": {
-    "node": ">=4"
+    "node": ">=6"
   },
   "keywords": [
     "arraybuffer",
@@ -40,7 +40,7 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git://github.com/feross/is-buffer.git"
+    "url": "https://github.com/feross/is-buffer.git"
   },
   "scripts": {
     "test": "standard && npm run test-node && npm run test-browser",

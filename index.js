@@ -6,6 +6,21 @@
  */
 
 module.exports = function isBuffer (obj) {
-  return obj != null && obj.constructor != null &&
-    typeof obj.constructor.isBuffer === 'function' && obj.constructor.isBuffer(obj)
+  if (typeof Buffer !== 'undefined' && typeof Buffer.isBuffer === 'function') {
+    return Buffer.isBuffer(obj)
+  }
+
+  if (obj == null || obj.constructor == null) {
+    return false
+  }
+
+  if (typeof obj.constructor.isBuffer !== 'function') {
+    return false
+  }
+
+  try {
+    return obj.constructor.isBuffer(obj)
+  } catch (_) {
+    return false
+  }
 }
