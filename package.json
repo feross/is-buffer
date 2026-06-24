@@ -40,7 +40,7 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git://github.com/feross/is-buffer.git"
+    "url": "git+https://github.com/feross/is-buffer.git"
   },
   "scripts": {
     "test": "standard && npm run test-node && npm run test-browser",
